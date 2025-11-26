@@ -10,7 +10,21 @@ export default class Server {
 
   private config(app: Application): void {
     const corsOptions: CorsOptions = {
-      origin: ["http://localhost:8081", "http://localhost:5174"]
+      origin: (origin, callback) => {
+        if (!origin) return callback(null, true);
+
+        // Allow all localhost ports
+        if (/^http:\/\/localhost:\d+$/.test(origin)) {
+          return callback(null, true);
+        }
+
+        // Allow any subdomain of yubbz.co.za
+        if (/^https?:\/\/([a-zA-Z0-9-]+\.)?yubbz\.co\.za$/.test(origin)) {
+          return callback(null, true);
+        }
+
+        return callback(new Error("Not allowed by CORS"));
+      },
     };
 
     app.use(cors(corsOptions));

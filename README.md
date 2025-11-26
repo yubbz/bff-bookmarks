@@ -20,6 +20,17 @@ podman run --rm --init -p 3001:3000 localhost/bff-bookmarks
 
 
 
+### Tagging
+
+```powershell
+git fetch && git describe --tags $(git rev-list --tags --max-count=1)
+```
+
+
+```powershell
+$version = "v0.0.2"; git tag $version; git push origin $version
+```
+
 
 
 
