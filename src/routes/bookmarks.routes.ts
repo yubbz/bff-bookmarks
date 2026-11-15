@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { bookmarks } from "../controllers/bookmarks.controller";
+import { bookmarks, internalBookmarks } from "../controllers/bookmarks.controller";
 
 class BookmarksRoutes {
   router = Router();
@@ -10,6 +10,7 @@ class BookmarksRoutes {
 
   intializeRoutes() {
     this.router.get("/", bookmarks);
+    this.router.get("/internal", internalBookmarks);
   }
 }
 

@@ -1,5 +1,8 @@
 import express, { Application } from "express";
 import Server from "./src/index";
+import { startHomeIpRefresh } from "./src/services/home-network";
+
+startHomeIpRefresh();
 
 const app: Application = express();
 const server: Server = new Server(app);
