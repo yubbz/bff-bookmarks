@@ -1,8 +1,10 @@
 import { Request, Response } from "express";
 
+const API_URL = (process.env.API_URL ?? "http://192.168.120.81:28084").replace(/\/+$/, "");
+
 export async function bookmarks(req: Request, res: Response): Promise<Response> {
   try {
-    const response = await fetch("http://192.168.120.81:28084/Bookmarks");
+    const response = await fetch(`${API_URL}/Bookmarks`);
 
     if (!response.ok) {
       return res.status(response.status).json({
